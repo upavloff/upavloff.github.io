@@ -22,8 +22,8 @@ export default function App() {
           <Route path="posts" element={<Posts />} />
           <Route path="cv" element={<CV />} />
           <Route path="talk" element={<Talks />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
-        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );

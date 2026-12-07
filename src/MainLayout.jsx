@@ -21,10 +21,11 @@ function savedTheme() {
 export default function MainLayout() {
   const { pathname } = useLocation();
   const [theme, setTheme] = useState(savedTheme);
+  const page = pages.find(([path]) => path === pathname);
 
   useEffect(() => {
-    document.title = (pages.find(([path]) => path === pathname)?.[1] ?? 'Research') + ' | Ulysse Pavloff';
-  }, [pathname]);
+    document.title = (page?.[1] ?? 'Page not found') + ' | Ulysse Pavloff';
+  }, [page]);
 
   // index.html applies the saved theme before first paint; this keeps it in sync after a change.
   useEffect(() => {
@@ -49,7 +50,7 @@ export default function MainLayout() {
           </nav>
         </div>
       </header>
-      <div className="wrap layout">
+      <div className={page ? 'wrap layout' : 'wrap layout not-found'}>
         <aside className="profile" aria-labelledby="profile-name">
           <h1 id="profile-name">Ulysse Pavloff</h1>
           <p className="role">Postdoctoral researcher<br /><a href="https://crypto.unibe.ch/up/">University of Bern</a></p>

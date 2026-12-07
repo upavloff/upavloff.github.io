@@ -1,0 +1,68 @@
+/*
+  Orphaned-fork 404. Every element's base style is its final state; animations play *from* the
+  start state (fill-mode: both), so reduced motion simply shows the finished scene.
+  Timeline: chain 0–1.3s · fork 1.9s · votes 2.3–3.9s · chain grows + pan 3.8–5.6s · orphan detaches 4.5s.
+*/
+.nf h2 { margin-bottom: 6px; animation: nf-rise .6s .15s both; }
+.nf-eyebrow { font-size: .8125rem; color: var(--secondary); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 6px; animation: nf-rise .6s both; }
+.nf-scene { display: block; width: 100%; height: auto; margin: 6px 0 4px; overflow: visible; }
+.nf-copy { color: var(--secondary); max-width: 58ch; animation: nf-rise .7s 5.3s both; }
+.nf-copy code { font: .875em ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); overflow-wrap: anywhere; }
+.nf-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.nf-reorg { display: inline-block; background: var(--ink); color: var(--page); text-decoration: none; font-weight: 600; font-size: .9375rem; padding: 9px 16px; border-radius: 8px; transition: transform .15s ease, background .15s ease; }
+.nf-reorg:hover { color: var(--page); background: var(--blue); transform: translateY(-1px); }
+.nf-replay { font: inherit; font-size: .875rem; color: var(--secondary); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.nf-replay:hover { color: var(--ink); }
+.nf-replay:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+
+/* Blocks */
+.nf-scene text { text-anchor: middle; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.nf-block { fill: var(--page); stroke: var(--ink); stroke-width: 1.5; }
+.nf-block-head { animation: nf-glow 2.4s 5.6s ease-in-out infinite; }
+.nf-slot { fill: var(--ink); font-size: 13px; font-weight: 700; }
+.nf-hash { fill: var(--secondary); font-size: 10px; }
+.nf-url { fill: var(--blue); }
+.nf-pop { transform-box: fill-box; transform-origin: center; animation: nf-pop .6s var(--d) cubic-bezier(.2, .9, .25, 1.2) both; }
+
+/* Links draw in; the orphan's link snaps at --detach. */
+.nf-link { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 0; animation: nf-draw .4s var(--d) ease-out both; }
+.nf-link-orphan { opacity: 0; animation: nf-draw .4s var(--d) ease-out both, nf-snap .5s var(--detach) ease-in both; }
+.nf-history { fill: none; stroke: var(--rule); stroke-width: 1.5; stroke-dasharray: 4 5; }
+
+/* The orphan: blue while alive, dashed grey once orphaned; drifts away, then floats. */
+.nf-orphan-live { stroke: var(--blue); stroke-width: 2; fill: color-mix(in srgb, var(--blue) 10%, var(--page)); opacity: 0; animation: nf-out .8s var(--detach) both; }
+.nf-orphan-dead { stroke: var(--secondary); stroke-dasharray: 5 4; animation: nf-in .8s var(--detach) both; }
+.nf-drift { transform-box: fill-box; transform-origin: center; transform: translate(46px, -18px) rotate(-9deg); animation: nf-drift 1.6s var(--detach) cubic-bezier(.45, 0, .2, 1) both; }
+.nf-bob { animation: nf-bob 3.2s var(--bob) ease-in-out infinite alternate; }
+.nf-orphaned { text-anchor: start !important; fill: var(--secondary); font-size: 11px; font-style: italic; animation: nf-in .6s var(--d) both; }
+
+/* Votes */
+.nf-tally { fill: var(--secondary); font-size: 11px; animation: nf-in .5s var(--d) both; }
+.nf-label { text-anchor: start !important; fill: var(--secondary); font-size: 11px; }
+.nf-validator { fill: var(--secondary); transform-box: fill-box; transform-origin: center; animation: nf-fire .5s var(--d) ease-out both; }
+/* Flight keyframes (nf-vote-N) are generated in NotFound.jsx. */
+.nf-vote { fill: var(--blue); opacity: 0; }
+.nf-vote-orphan { fill: var(--secondary); }
+
+/* Camera follows the canonical head; the head tag hops block to block. */
+.nf-pan { transform: translateX(-200px); animation: nf-pan 1.9s 3.8s cubic-bezier(.6, 0, .3, 1) both; }
+.nf-head { animation: nf-head 1.4s 3.7s both; }
+.nf-head rect { fill: var(--blue); }
+.nf-head text { fill: var(--page); font-size: 10px; font-weight: 700; }
+
+@keyframes nf-rise { from { opacity: 0; visibility: hidden; transform: translateY(8px); } }
+@keyframes nf-pop { 0% { opacity: 0; transform: translateY(-16px) scale(.55); } 100% { opacity: 1; transform: none; } }
+@keyframes nf-draw { from { stroke-dashoffset: 1; } }
+@keyframes nf-snap { from { opacity: 1; } 30% { opacity: 1; stroke: var(--secondary); } to { opacity: 0; stroke: var(--secondary); } }
+@keyframes nf-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nf-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes nf-drift { 0% { transform: none; } 18% { transform: translate(-3px, 3px) rotate(2deg); } 100% { transform: translate(46px, -18px) rotate(-9deg); } }
+@keyframes nf-bob { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+@keyframes nf-fire { 0% { transform: none; } 35% { transform: scale(1.7); fill: var(--blue); } 100% { transform: none; } }
+@keyframes nf-pan { from { transform: translateX(0); } to { transform: translateX(-200px); } }
+@keyframes nf-glow { 50% { stroke: var(--blue); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nf, .nf * { animation: none !important; }
+  .nf-vote { display: none; }
+}

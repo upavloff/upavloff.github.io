@@ -43,3 +43,15 @@ test('supports a direct link to Posts', () => {
   expect(screen.getByRole('heading', { name: 'Posts' })).toBeVisible();
   expect(screen.getByRole('link', { name: 'Posts' })).toHaveAttribute('aria-current', 'page');
 });
+
+test('shows the orphaned-fork 404 inside the site layout', () => {
+  window.history.replaceState(null, '', '/no-such-page');
+  render(<App />);
+  expect(screen.getByRole('heading', { name: 'This page lost the fork choice.' })).toBeInTheDocument();
+  expect(screen.getByRole('img', { name: /\/no-such-page loses the fork choice/ })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /Reorg to canonical chain/ })).toHaveAttribute('href', '/');
+  expect(screen.getByRole('navigation')).toBeInTheDocument();
+  expect(document.title).toBe('Page not found | Ulysse Pavloff');
+  fireEvent.click(screen.getByRole('button', { name: 'Replay' }));
+  expect(screen.getByRole('heading', { name: 'This page lost the fork choice.' })).toBeInTheDocument();
+});

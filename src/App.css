@@ -129,6 +129,7 @@ abbr[title] { text-decoration: none; cursor: help; }
   .site-header ul { gap: 0 18px; padding: 10px 0; }
   .layout { display: block; padding: 28px 0 41px; }
   .profile { padding-bottom: 21px; margin-bottom: 24px; border-bottom: 1px solid var(--rule); }
+  .not-found .profile { display: none; }
   .profile h1 { font-size: 1.95rem; }
   .role { margin-top: 8px; }
   .summary { max-width: 49ch; margin-top: 11px; }
