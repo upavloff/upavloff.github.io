@@ -27,6 +27,8 @@ export const papers = [
     authors: [ME, 'Lin Oshitani'],
     venue: 'arXiv',
     year: 2026,
+    date: '2026-11',
+    selected: true,
     url: 'https://arxiv.org/abs/2611.20838',
     file: { label: 'PDF', href: 'https://arxiv.org/pdf/2611.20838' },
   },
@@ -35,6 +37,7 @@ export const papers = [
     authors: CEA,
     venue: 'ACM DLT',
     year: 2025,
+    selected: true,
     url: 'https://doi.org/10.1145/3705615',
   },
   {
@@ -42,6 +45,7 @@ export const papers = [
     authors: CEA,
     venue: 'OPODIS',
     year: 2024,
+    selected: true,
     url: 'https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.OPODIS.2024.7',
     file: { label: 'PDF', href: '/Incentive_Compatibility_of_Ethereum_s_consensus_protocol.pdf' },
   },
@@ -50,6 +54,7 @@ export const papers = [
     authors: CEA,
     venue: 'DSN',
     year: 2024,
+    selected: true,
     url: 'https://doi.org/10.1109/DSN58291.2024.00020',
     file: { label: 'arXiv', href: 'https://arxiv.org/abs/2404.16363' },
   },
@@ -126,22 +131,12 @@ export const talks = [
 export const cv = {
   pdf: '/Pavloff_CV.pdf',
   updated: 'December 2026',
-  experience: [
-    { role: 'Postdoctoral Researcher', org: 'University of Bern', detail: 'Cryptology and Data Security Group, led by Christian Cachin.', when: 'Mar 2026 – present' },
-    { role: 'Protocol Researcher (consultant)', org: 'Nethermind', detail: 'Ethereum L2 fee mechanisms, proposer roles, builder and MEV economics.', when: 'Oct 2025 – Feb 2026' },
-    { role: 'Game Theory & Strategic Optimisation Lead', org: 'Kolm Shield', detail: 'Incentive-aware fraud detection for cross-chain bridges.', when: '2025 – 2026' },
-    { role: 'Blockchain and ZK Content Author', org: 'Node Guardians', detail: 'Technical content on zk-SNARKs and blockchain randomness.', when: '2022 – 2023' },
-  ],
-  education: [
-    { role: 'PhD in Computer Science', org: 'CEA, Université Paris-Saclay', detail: 'Advised by Sara Tucci-Piergiovanni and Yackolley Amoussou-Guenou.', when: '2021 – 2024' },
-    { role: 'MSc in Computer Science (Game Theory & AI)', org: 'Sorbonne University', when: '2019 – 2021' },
-    { role: 'BSc in Mathematics and BSc in Computer Science', org: 'Sorbonne University', when: '2016 – 2019' },
-  ],
-  teaching: [
-    { role: 'Seminar lead, Algorithmic Game Theory', org: 'University of Bern' },
-    { role: 'MSc thesis supervision (2 students)', org: 'University of Bern' },
-    { role: 'Guest lecturer, Ethereum consensus', org: 'École Polytechnique' },
-    { role: 'Teaching assistant, Ethereum consensus and DeFi', org: 'HEC Paris' },
-    { role: 'Teaching assistant, Solidity and smart contracts', org: 'ENSIIE' },
-  ],
 };
+
+// "Latest" in the sidebar, newest first. Keep it to a few items.
+export const news = [
+  { date: '2026-11', text: 'New preprint with Lin Oshitani: Optimal Dynamic Fees for L2s: A Vault Approach.', href: 'https://arxiv.org/abs/2611.20838' },
+  { date: '2026-06', text: 'Talk at the IC3 conference in Princeton on incentive compatibility in Ethereum’s PoS.', href: '/talks/IC3_presentation.pdf' },
+  { date: '2026-04', text: 'Posted The L2 Fee Vault on Ethereum Research.', href: 'https://ethresear.ch/t/the-l2-fee-vault-pricing-l1-costs-with-feedback-control/24656' },
+  { date: '2026-03', text: 'Joined the Cryptology and Data Security Group at the University of Bern as a postdoc.' },
+];

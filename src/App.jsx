@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactGA from 'react-ga4';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Analytics from './Analytics';
 import MainLayout from './MainLayout';
 import Publications from './Publications';
@@ -22,6 +22,7 @@ export default function App() {
           <Route path="posts" element={<Posts />} />
           <Route path="cv" element={<CV />} />
           <Route path="talk" element={<Talks />} />
+          <Route path="talks" element={<Navigate to="/talk" replace />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

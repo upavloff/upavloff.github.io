@@ -2,25 +2,27 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import App from './App';
-import { papers, posts, talks } from './content';
+import { news, papers, posts, talks } from './content';
 
 afterEach(() => {
   cleanup();
   window.history.replaceState(null, '', '/');
 });
 
-test('shows identity, profile links and every publication', () => {
+test('shows identity, Latest, and every publication by default', () => {
   render(<App />);
   expect(screen.getByRole('heading', { name: /ulysse pavloff/i })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Google Scholar' })).toHaveAttribute('href', 'https://scholar.google.com/citations?user=f1mEJ54AAAAJ');
   expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/ulysse-pavloff');
+  expect(within(screen.getByRole('region', { name: 'Latest' })).getAllByRole('listitem')).toHaveLength(news.length);
   const list = within(screen.getByRole('region', { name: 'Publications' }));
+  expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true');
   expect(list.getAllByRole('listitem')).toHaveLength(papers.length);
-  expect(list.getByText(/Sequential Elimination Voting Games/)).toBeVisible();
-  expect(list.queryByText(/Earlier papers/)).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Selected' }));
+  expect(list.getAllByRole('listitem')).toHaveLength(papers.filter((paper) => paper.selected).length);
 });
 
-test('keeps four separate routes with all posts and talks', () => {
+test('opens each tab below the tab row, with a short CV page', () => {
   render(<App />);
   const nav = within(screen.getByRole('navigation'));
   fireEvent.click(nav.getByRole('link', { name: 'Posts' }));
@@ -29,12 +31,21 @@ test('keeps four separate routes with all posts and talks', () => {
   expect(screen.queryByRole('region', { name: 'Publications' })).not.toBeInTheDocument();
   fireEvent.click(nav.getByRole('link', { name: 'CV' }));
   expect(screen.getByRole('link', { name: 'Curriculum vitae PDF' })).toHaveAttribute('href', '/Pavloff_CV.pdf');
-  expect(screen.getByRole('img', { name: 'Portrait of Ulysse Pavloff' })).toBeInTheDocument();
-  expect(screen.getByRole('region', { name: 'Experience' })).toBeInTheDocument();
+  expect(screen.queryByRole('region', { name: 'Experience' })).not.toBeInTheDocument();
   fireEvent.click(nav.getByRole('link', { name: 'Talks' }));
   expect(window.location.pathname).toBe('/talk');
   expect(screen.getByRole('link', { name: /PoS Consensus Protocol slides/ })).toHaveAttribute('href', '/talks/IC3_presentation.pdf');
   expect(within(screen.getByRole('region', { name: 'Talks' })).getAllByRole('listitem')).toHaveLength(talks.length);
+});
+
+test('switches theme and forgets the choice once it matches the system', () => {
+  render(<App />);
+  fireEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }));
+  expect(document.documentElement.dataset.theme).toBe('dark');
+  expect(window.localStorage.getItem('theme')).toBe('dark');
+  fireEvent.click(screen.getByRole('button', { name: 'Switch to light mode' }));
+  expect(document.documentElement.dataset.theme).toBeUndefined();
+  expect(window.localStorage.getItem('theme')).toBeNull();
 });
 
 test('supports a direct link to Posts', () => {

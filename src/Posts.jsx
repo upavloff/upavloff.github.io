@@ -16,7 +16,7 @@ export default function Posts() {
         {posts.map((post) => (
           <li className="entry has-preview" key={post.url}>
             <div>
-              <h3><a href={post.url}>{post.title} <span aria-hidden="true">↗</span></a></h3>
+              <h3><a href={post.url}>{post.title}</a></h3>
               <p className="meta">{sourceOf(post.url)} · <time dateTime={post.date}>{formatDate(post.date)}</time></p>
             </div>
             {post.image && <img className="preview" src={post.image} alt="" loading="lazy" decoding="async" />}

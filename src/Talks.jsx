@@ -13,9 +13,7 @@ export default function Talks() {
               <h3 lang={talk.lang}>{talk.title}</h3>
               <p className="meta">{talk.event} · {talk.place} · <time dateTime={talk.date}>{formatDate(talk.date)}</time></p>
             </div>
-            {talk.slides && (
-              <a className="action" href={talk.slides} aria-label={`${talk.title} slides`}>Slides <span aria-hidden="true">↗</span></a>
-            )}
+            {talk.slides && <a className="action" href={talk.slides} aria-label={`${talk.title} slides`}>Slides</a>}
             {talk.image && <img className="preview" src={talk.image} alt="" loading="lazy" decoding="async" />}
           </li>
         ))}
