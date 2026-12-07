@@ -26,15 +26,17 @@ export default function MainLayout() {
     document.title = (pages.find(([path]) => path === pathname)?.[1] ?? 'Research') + ' | Ulysse Pavloff';
   }, [pathname]);
 
+  // index.html applies the saved theme before first paint; this keeps it in sync after a change.
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
+    const root = document.documentElement;
+    if (theme === 'system') delete root.dataset.theme;
+    else root.dataset.theme = theme;
     try {
       if (theme === 'system') window.localStorage.removeItem(themeKey);
       else window.localStorage.setItem(themeKey, theme);
     } catch {
       // The visible theme still works when browser storage is blocked.
     }
-    return () => { delete document.documentElement.dataset.theme; };
   }, [theme]);
 
   return (
@@ -51,11 +53,12 @@ export default function MainLayout() {
         <aside className="profile" aria-labelledby="profile-name">
           <h1 id="profile-name">Ulysse Pavloff</h1>
           <p className="role">Postdoctoral researcher<br /><a href="https://crypto.unibe.ch/up/">University of Bern</a></p>
-          <p className="summary">I study how incentives shape the security of distributed protocols, with a focus on blockchain consensus and rollup fee design.</p>
+          <p className="summary">I study the robustness of distributed systems when participants may be Byzantine, rational, or both, with blockchains as my main application.</p>
           <ul className="profile-links">
             <li><a href="mailto:ulysse.pavloff@unibe.ch">Email</a></li>
             <li><a href="https://scholar.google.com/citations?user=f1mEJ54AAAAJ">Google Scholar</a></li>
             <li><a href="https://github.com/upavloff">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/ulysse-pavloff">LinkedIn</a></li>
           </ul>
         </aside>
         <main id="main" tabIndex={-1}><Outlet /></main>

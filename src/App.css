@@ -74,6 +74,37 @@ h2 { font-size: 1.625rem; font-weight: 650; letter-spacing: -.042em; line-height
 .action { white-space: nowrap; }
 .index-link, .cv-bio { margin-top: 15px; color: var(--secondary); }
 .cv-bio { max-width: 63ch; }
+abbr[title] { text-decoration: none; cursor: help; }
+.when { font-size: .875rem; color: var(--secondary); white-space: nowrap; }
+.cv-intro { display: flex; gap: 28px; align-items: flex-start; }
+.portrait { flex: none; width: 132px; height: 132px; border-radius: 50%; object-fit: cover; }
+.cv-intro .cv-bio { margin-top: 0; }
+.cv-pdf { margin-top: 12px; font-size: .9375rem; }
+/* Post and talk thumbnails: revealed beside the row on hover or keyboard focus. */
+.has-preview { position: relative; }
+.preview { display: none; }
+@media (hover: hover) and (min-width: 691px) {
+  .preview {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    top: 50%;
+    width: 184px;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / .18);
+    background: var(--rule);
+    opacity: 0;
+    transform: translate(8px, -50%);
+    transition: opacity .18s ease, transform .18s ease;
+    pointer-events: none;
+  }
+  .action ~ .preview { right: 84px; }
+  .has-preview:hover .preview, .has-preview:focus-within .preview { opacity: 1; transform: translate(0, -50%); }
+}
+@media (prefers-reduced-motion: reduce) { .preview { transition: none; } }
 .site-footer {
   border-top: 1px solid var(--rule);
   padding: 17px 0 27px;
@@ -92,6 +123,8 @@ h2 { font-size: 1.625rem; font-weight: 650; letter-spacing: -.042em; line-height
 }
 @media (max-width: 690px) {
   .wrap { width: calc(100% - 42px); }
+  .cv-intro { gap: 18px; }
+  .portrait { width: 88px; height: 88px; }
   .site-header { justify-content: flex-start; }
   .site-header ul { gap: 0 18px; padding: 10px 0; }
   .layout { display: block; padding: 28px 0 41px; }
