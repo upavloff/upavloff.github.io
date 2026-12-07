@@ -4,6 +4,7 @@ import inactivityLeak from './assets/inactivityLeakPictureOptimized.jpeg';
 import introRandomness from './assets/intro_randomness.webp';
 import introSnark from './assets/introSNARK.png';
 import l2FeeVault from './assets/L2feeVault.jpeg';
+import l2FeeVaultDynamic from './assets/l2FeeVaultDynamic.jpeg';
 import snarkCircuit from './assets/snarkCircuit.png';
 import snarkFormula from './assets/snarkForumla.png';
 import stark from './assets/stark.png';
@@ -103,7 +104,7 @@ export const thesis = {
 
 // date: YYYY-MM-DD, or YYYY-MM when the day is unknown.
 export const posts = [
-  { title: 'Optimal Dynamic Fees for L2s: A Vault Approach', url: 'https://ethresear.ch/t/optimal-dynamic-fees-for-l2s-a-vault-approach/26293', date: '2026-11' },
+  { title: 'Optimal Dynamic Fees for L2s: A Vault Approach', url: 'https://ethresear.ch/t/optimal-dynamic-fees-for-l2s-a-vault-approach/26293', date: '2026-11', image: l2FeeVaultDynamic },
   { title: 'The L2 Fee Vault', url: 'https://ethresear.ch/t/the-l2-fee-vault-pricing-l1-costs-with-feedback-control/24656', date: '2026-04-15', image: l2FeeVault },
   { title: 'zk-SNARK Construction - Part 2', url: 'https://hackmd.io/@upavloff/Byqn_Ii8n', date: '2024-11-03', image: snarkFormula },
   { title: 'Inactivity Leak unveiled', url: 'https://ethresear.ch/t/inactivity-leak-unveiled/19774', date: '2024-06-10', image: inactivityLeak },
