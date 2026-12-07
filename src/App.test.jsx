@@ -17,10 +17,10 @@ test('shows identity, Latest, and every publication by default', () => {
   expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/ulysse-pavloff');
   expect(within(screen.getByRole('region', { name: 'Latest' })).getAllByRole('listitem')).toHaveLength(news.length);
   const list = within(screen.getByRole('region', { name: 'Publications' }));
-  expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true');
   expect(list.getAllByRole('listitem')).toHaveLength(papers.length);
-  fireEvent.click(screen.getByRole('button', { name: 'Selected' }));
-  expect(list.getAllByRole('listitem')).toHaveLength(papers.filter((paper) => paper.selected).length);
+  expect(within(screen.getByRole('list', { name: 'Preprints' })).getAllByRole('listitem')).toHaveLength(papers.filter((paper) => paper.venue === 'arXiv').length);
+  expect(screen.queryByRole('button', { name: 'Selected' })).not.toBeInTheDocument();
+  expect(list.getAllByText('U. Pavloff')[0].tagName).toBe('STRONG');
 });
 
 test('opens each tab below the tab row, with a short CV page', () => {
@@ -32,7 +32,7 @@ test('opens each tab below the tab row, with a short CV page', () => {
   expect(screen.queryByRole('region', { name: 'Publications' })).not.toBeInTheDocument();
   fireEvent.click(nav.getByRole('link', { name: 'CV' }));
   expect(screen.getByRole('link', { name: 'Curriculum vitae PDF' })).toHaveAttribute('href', '/Pavloff_CV.pdf');
-  expect(screen.queryByRole('region', { name: 'Experience' })).not.toBeInTheDocument();
+  expect(screen.getByRole('list', { name: 'Path' })).toBeInTheDocument();
   fireEvent.click(nav.getByRole('link', { name: 'Talks' }));
   expect(window.location.pathname).toBe('/talk');
   expect(screen.getByRole('link', { name: /PoS Consensus Protocol slides/ })).toHaveAttribute('href', '/talks/IC3_presentation.pdf');

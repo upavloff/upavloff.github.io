@@ -1,15 +1,29 @@
-import React, { useState } from 'react';
-import { papers, thesis, venues } from './content';
+import React from 'react';
+import { ME, papers, thesis, venues } from './content';
+
+// "Yackolley Amoussou-Guenou" -> "Y. Amoussou-Guenou"; my own name is set in bold.
+function Authors({ names }) {
+  return names.map((name, i) => {
+    const [first, ...rest] = name.split(' ');
+    const short = `${first[0]}. ${rest.join(' ')}`;
+    return (
+      <React.Fragment key={name}>
+        {i > 0 && ', '}
+        {name === ME ? <strong>{short}</strong> : <span title={name}>{short}</span>}
+      </React.Fragment>
+    );
+  });
+}
 
 function Paper({ paper }) {
   return (
     <li className="entry">
       <div>
         <h3 lang={paper.lang}><a href={paper.url}>{paper.title}</a></h3>
-        <p className="meta">{paper.authors.join(', ')}</p>
+        <p className="meta"><Authors names={paper.authors} /></p>
         <p className="venue">
-          <abbr title={venues[paper.venue]}>{paper.venue}</abbr> · {paper.year}
-          {paper.note && <> · {paper.note}</>}
+          <span className="badge"><abbr title={venues[paper.venue]}>{paper.venue}</abbr> {paper.year}</span>
+          {paper.note && <span className="note">{paper.note}</span>}
         </p>
       </div>
       {paper.file && (
@@ -19,24 +33,24 @@ function Paper({ paper }) {
   );
 }
 
-export default function Publications() {
-  const [onlySelected, setOnlySelected] = useState(false);
-  const shown = onlySelected ? papers.filter((paper) => paper.selected) : papers;
+const groups = [
+  ['peer-reviewed-heading', 'Peer-reviewed', papers.filter((paper) => paper.venue !== 'arXiv')],
+  ['preprints-heading', 'Preprints', papers.filter((paper) => paper.venue === 'arXiv')],
+];
 
+export default function Publications() {
   return (
     <>
-      <section aria-labelledby="publications-heading">
-        <div className="section-head">
-          <h2 id="publications-heading">Publications</h2>
-          <div className="segmented" role="group" aria-label="Filter publications">
-            <button type="button" aria-pressed={!onlySelected} onClick={() => setOnlySelected(false)}>All</button>
-            <button type="button" aria-pressed={onlySelected} onClick={() => setOnlySelected(true)}>Selected</button>
+      <section aria-label="Publications">
+        {groups.map(([id, label, items]) => (
+          <div className="group" key={id}>
+            <h2 id={id} className="label">{label}</h2>
+            <ul className="entries" aria-labelledby={id}>{items.map((paper) => <Paper key={paper.title} paper={paper} />)}</ul>
           </div>
-        </div>
-        <ul className="entries">{shown.map((paper) => <Paper key={paper.title} paper={paper} />)}</ul>
+        ))}
       </section>
-      <section aria-labelledby="thesis-heading">
-        <h2 id="thesis-heading">Thesis</h2>
+      <section aria-labelledby="thesis-heading" className="group">
+        <h2 id="thesis-heading" className="label">PhD thesis</h2>
         <ul className="entries">
           <li className="entry">
             <div>

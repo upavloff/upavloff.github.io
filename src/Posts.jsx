@@ -11,7 +11,7 @@ const sourceOf = (url) => {
 export default function Posts() {
   return (
     <section aria-labelledby="posts-heading">
-      <h2 id="posts-heading">Posts</h2>
+      <h2 id="posts-heading" className="sr-only">Posts</h2>
       <ul className="entries">
         {posts.map((post) => (
           <li className="entry has-preview" key={post.url}>

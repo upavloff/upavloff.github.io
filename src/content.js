@@ -19,7 +19,7 @@ export const venues = {
   'ACM SAC': 'ACM/SIGAPP Symposium on Applied Computing',
 };
 
-const ME = 'Ulysse Pavloff';
+export const ME = 'Ulysse Pavloff';
 const CEA = [ME, 'Yackolley Amoussou-Guenou', 'Sara Tucci-Piergiovanni'];
 
 export const papers = [
@@ -29,7 +29,6 @@ export const papers = [
     venue: 'arXiv',
     year: 2026,
     date: '2026-11',
-    selected: true,
     url: 'https://arxiv.org/abs/2611.20838',
     file: { label: 'PDF', href: 'https://arxiv.org/pdf/2611.20838' },
   },
@@ -38,7 +37,6 @@ export const papers = [
     authors: CEA,
     venue: 'ACM DLT',
     year: 2025,
-    selected: true,
     url: 'https://doi.org/10.1145/3705615',
   },
   {
@@ -46,7 +44,6 @@ export const papers = [
     authors: CEA,
     venue: 'OPODIS',
     year: 2024,
-    selected: true,
     url: 'https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.OPODIS.2024.7',
     file: { label: 'PDF', href: '/Incentive_Compatibility_of_Ethereum_s_consensus_protocol.pdf' },
   },
@@ -55,7 +52,6 @@ export const papers = [
     authors: CEA,
     venue: 'DSN',
     year: 2024,
-    selected: true,
     url: 'https://doi.org/10.1109/DSN58291.2024.00020',
     file: { label: 'arXiv', href: 'https://arxiv.org/abs/2404.16363' },
   },
@@ -131,7 +127,12 @@ export const talks = [
 
 export const cv = {
   pdf: '/Pavloff_CV.pdf',
-  updated: 'December 2026',
+  updated: 'October 2026',
+  path: [
+    { role: 'Postdoctoral researcher', org: 'University of Bern', when: '2026 – now' },
+    { role: 'PhD in Computer Science', org: 'CEA, Université Paris-Saclay', when: '2021 – 2024' },
+    { role: 'MSc in Computer Science', org: 'Sorbonne University', when: '2019 – 2021' },
+  ],
 };
 
 // "Latest" in the sidebar, newest first. Keep it to a few items.

@@ -5,7 +5,7 @@ import { formatDate } from './format';
 export default function Talks() {
   return (
     <section aria-labelledby="talks-heading">
-      <h2 id="talks-heading">Talks</h2>
+      <h2 id="talks-heading" className="sr-only">Talks</h2>
       <ul className="entries">
         {talks.map((talk) => (
           <li className="entry has-preview" key={talk.date + talk.event}>
