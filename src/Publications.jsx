@@ -1,53 +1,120 @@
 import React from 'react';
 
-import './Publications.css';
+const papers = [
+  [
+    "Optimal Dynamic Fees for L2s: A Vault Approach",
+    [
+      "Ulysse Pavloff",
+      "Lin Oshitani"
+    ],
+    "2026 · Preprint",
+    "https://arxiv.org/abs/2611.20838",
+    "https://arxiv.org/pdf/2611.20838",
+    "PDF"
+  ],
+  [
+    "Ethereum Proof-of-Stake and the Probabilistic Bouncing Attack",
+    [
+      "Ulysse Pavloff",
+      "Yackolley Amoussou-Guenou",
+      "Sara Tucci-Piergiovanni"
+    ],
+    "2025 · ACM Distributed Ledger Technologies: Research and Practice",
+    "https://doi.org/10.1145/3705615"
+  ],
+  [
+    "Incentive Compatibility of Ethereum’s PoS Consensus Protocol",
+    [
+      "Ulysse Pavloff",
+      "Yackolley Amoussou-Guenou",
+      "Sara Tucci-Piergiovanni"
+    ],
+    "OPODIS 2024",
+    "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.OPODIS.2024.7",
+    "/Incentive_Compatibility_of_Ethereum_s_consensus_protocol.pdf",
+    "PDF"
+  ],
+  [
+    "Byzantine Attacks Exploiting Penalties in Ethereum PoS",
+    [
+      "Ulysse Pavloff",
+      "Yackolley Amoussou-Guenou",
+      "Sara Tucci-Piergiovanni"
+    ],
+    "DSN 2024",
+    "https://doi.org/10.1109/DSN58291.2024.00020",
+    "https://arxiv.org/abs/2404.16363",
+    "arXiv"
+  ],
+  [
+    "The Synchronization Power of Auditable Registers",
+    [
+      "Hagit Attiya",
+      "Antonella Del Pozzo",
+      "Alessia Milani",
+      "Ulysse Pavloff",
+      "Alexandre Rapetti"
+    ],
+    "OPODIS 2023",
+    "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.OPODIS.2023.4",
+    "https://arxiv.org/abs/2308.16600",
+    "arXiv"
+  ],
+  [
+    "Ethereum Proof-of-Stake under Scrutiny",
+    [
+      "Ulysse Pavloff",
+      "Yackolley Amoussou-Guenou",
+      "Sara Tucci-Piergiovanni"
+    ],
+    "ACM SAC 2023",
+    "https://doi.org/10.1145/3555776.3577655",
+    "https://arxiv.org/abs/2210.16070",
+    "arXiv"
+  ],
+  [
+    "Sequential Elimination Voting Games",
+    [
+      "Ulysse Pavloff",
+      "Tristan Cazenave",
+      "Jérôme Lang"
+    ],
+    "2022 · Preprint",
+    "https://arxiv.org/abs/2210.08844",
+    "https://arxiv.org/pdf/2210.08844",
+    "PDF"
+  ]
+];
 
-function Publications() {
-    return (
-        <div className="publications">
-            <h2>Publications</h2>
-            <ul>
-                <li>
-                    <a href="/Incentive_Compatibility_of_Ethereum_s_consensus_protocol.pdf" target="_blank" rel="noopener noreferrer">
-                        <strong>Incentive Compatibility of Ethereum's PoS Consensus Protocol. </strong>
-                    </a>
-                    Pavloff, U., Amoussou-Guenou, Y., & Tucci-Piergiovanni, S. (2024). 28th International Conference on Principles of Distributed Systems, OPODIS 2024.
-                </li>
-                <li>
-                    <a href="https://dsn2024uq.github.io/Proceedings/pdfs/DSN2024-6rvE3SSpzFYmysif75Dkid/410500a053/410500a053.pdf" target="_blank" rel="noopener noreferrer">
-                        <strong>Byzantine Attacks Exploiting Penalties in Ethereum PoS. </strong>
-                    </a>
-                    Pavloff, U., Amoussou-Guenou, Y., & Tucci-Piergiovanni, S. (2024). 54th Annual IEEE/IFIP International Conference on Dependable Systems and Networks, DSN 2024, Brisbane, QSL, Australia.
-                </li>
-                <li>
-                    <a href="https://dl.acm.org/doi/10.1145/3555776.3577655" target="_blank" rel="noopener noreferrer">
-                        <strong>Ethereum Proof-of-Stake under Scrutiny. </strong>
-                    </a>
-                    Pavloff, U., Amoussou-Guenou, Y., & Tucci-Piergiovanni, S. (2023, March). In Proceedings of the 38th ACM/SIGAPP Symposium on Applied Computing (pp. 212-221).
-                </li>
-                <li>
-                    <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.OPODIS.2023.4" target="_blank" rel="noopener noreferrer">
-                        <strong>The Synchronization Power of Auditable Registers. </strong>
-                    </a>
-                    Attiya, H., Del Pozzo, A., Milani, A., Pavloff, U., & Rapetti, A. (2023). 27th International Conference on Principles of Distributed Systems, OPODIS 2023.
-                </li>
-                <li>
-                    <a href="https://arxiv.org/abs/2210.08844" target="_blank" rel="noopener noreferrer">
-                        <strong>Sequential Elimination Voting Games. </strong>
-                    </a>
-                    Pavloff, U., Cazenave, T., & Lang, J. (2022). arXiv preprint.
-                </li>
-            </ul>
-
-            <h2>Manuscript</h2>
-            <div>
-                I defended my PhD thesis in November 2024. The manuscript is titled{" "}
-                <a href="/manuscript-UlyssePavloff-EN.pdf" target="_blank" rel="noopener noreferrer">
-                    <strong>A Game-Theoretic Approach to the Study of Blockchain’s Robustness</strong>
-                </a>. It explores the robustness of blockchain protocols using game-theoretic and distributed systems models, with a focus on Ethereum’s Proof-of-Stake protocol.
-            </div>
-        </div>
-    );
+export default function Publications() {
+  return (
+    <>
+      <section aria-labelledby="publications-heading">
+        <h2 id="publications-heading">Publications</h2>
+        <ul className="entries">
+          {papers.map(([title, authors, venue, url, openUrl, format]) => (
+            <li className="entry" key={title}>
+              <div>
+                <h3><a href={url}>{title}</a></h3>
+                <p className="meta">{authors.join(', ')}</p>
+                <p className="venue">{venue}</p>
+              </div>
+              {openUrl && <a className="action" href={openUrl} aria-label={format + ': ' + title}>{format} <span aria-hidden="true">↗</span></a>}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="thesis-heading">
+        <h2 id="thesis-heading">Thesis</h2>
+        <ul className="entries">
+          <li className="entry">
+            <div><h3><a href="https://arxiv.org/abs/2411.19175">A Game-Theoretic Approach to the Study of Blockchain’s Robustness</a></h3>
+              <p className="meta">PhD thesis · Université Paris-Saclay · 2024</p></div>
+            <a className="action" href="/manuscript-UlyssePavloff-EN.pdf" aria-label="PhD thesis PDF">PDF <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+        <p className="index-link"><a href="https://dblp.org/pid/331/3775.html">DBLP ↗</a></p>
+      </section>
+    </>
+  );
 }
-
-export default Publications;

@@ -1,135 +1,69 @@
-import React from 'react';
-import { NavLink } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 
-import { SiGmail, SiGooglescholar, SiGithub, SiStackexchange, SiDblp } from 'react-icons/si'; //SiLetterboxd,  SiLichess,
-import { FaLinkedin } from 'react-icons/fa';
+const pages = [
+  ['/', 'Publications'],
+  ['/posts', 'Posts'],
+  ['/cv', 'CV'],
+  ['/talk', 'Talks'],
+];
+const themeKey = 'theme';
 
-import picProfile from './assets/picProfile.jpeg';
-import snarkForumla from './assets/snarkForumla.png';
-import snarkCircuit from './assets/snarkCircuit.png';
-import stark from './assets/stark.png';
-import introSNARK from './assets/introSNARK.png';
-import consensus_layer from './assets/consensus_layer.webp';
-import execution_layer from './assets/execution_layer.webp';
-import intro_randomness from './assets/intro_randomness.webp';
-
-function MainLayout({ children }) {
-    const preloadImages = () => {
-
-        //preload images
-        const images = [
-            picProfile,
-            snarkForumla,
-            snarkCircuit,
-            stark,
-            introSNARK,
-            consensus_layer,
-            execution_layer,
-            intro_randomness,
-        ];
-
-        images.forEach((src) => {
-            const img = new Image();
-            img.src = src;
-        });
-
-    };
-
-    return (
-        <div className="page">
-            <div className="about-me">
-                <h1>Ulysse Pavloff</h1>
-                <p>
-                    PhD in Computer Science, specializing in Blockchain and Game Theory.
-                </p>
-                <h3 style={{ marginTop: '30px' }}>Connect with me</h3>
-                <ul className="social-list">
-                    <li>
-                        <a href="mailto:pavloffulysse@gmail.com" target="_blank" rel="noopener noreferrer" data-tooltip="pavloffulysse@gmail.com">
-                            <SiGmail />
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://github.com/upavloff" target="_blank" rel="noopener noreferrer" data-tooltip="GitHub">
-                            <SiGithub />
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://linkedin.com/in/ulysse-pavloff" target="_blank" rel="noopener noreferrer" data-tooltip="LinkedIn">
-                            <FaLinkedin />
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://scholar.google.com/citations?user=f1mEJ54AAAAJ&hl=fr" target="_blank" rel="noopener noreferrer" data-tooltip="Google Scholar">
-                            <SiGooglescholar />
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://ethereum.stackexchange.com/users/86774/upavloff" target="_blank" rel="noopener noreferrer" data-tooltip="Stack Exchange">
-                            <SiStackexchange />
-                        </a>
-                    </li>
-                    {/* <li>
-              <a href="https://lichess.org/@/Udur" target="_blank" rel="noopener noreferrer" data-tooltip="Lichess">
-                <SiLichess />
-              </a>
-            </li> 
-            <li>
-              <a href="https://letterboxd.com/upavloff/" target="_blank" rel="noopener noreferrer" data-tooltip="Letterboxd">
-                <SiLetterboxd />
-              </a>
-            </li> */}
-                    <li>
-                        <a href="https://dblp.org/pid/331/3775.html" target="_blank" rel="noopener noreferrer" data-tooltip="DBLP">
-                            <SiDblp />
-                        </a>
-                    </li>
-                </ul>
-            </div>
-
-
-            <div className="right-section">
-                <div className="navigation-wrapper">
-                    <nav className="navigation" onMouseEnter={() => preloadImages()}>
-                        <NavLink
-                            to="/"
-                            className={({ isActive }) =>
-                                isActive ? 'nav-button active' : 'nav-button'
-                            }
-                        >
-                            Publications
-                        </NavLink>
-                        <NavLink
-                            to="/posts"
-                            className={({ isActive }) =>
-                                isActive ? 'nav-button active' : 'nav-button'
-                            }
-                        >
-                            Posts
-                        </NavLink>
-                        <NavLink
-                            to="/cv"
-                            className={({ isActive }) =>
-                                isActive ? 'nav-button active' : 'nav-button'
-                            }
-                        >
-                            CV
-                        </NavLink>
-                        <NavLink
-                            to="/talk"
-                            className={({ isActive }) =>
-                                `nav-button talk-nav-button ${isActive ? 'active' : ''}`
-                            }
-                        >
-                            Talk
-                        </NavLink>
-                    </nav>
-                </div>
-
-                <div className="contentElement">{children}</div>
-            </div>
-        </div>
-    );
+function savedTheme() {
+  try {
+    const value = window.localStorage.getItem(themeKey);
+    return value === 'dark' || value === 'light' ? value : 'system';
+  } catch {
+    return 'system';
+  }
 }
 
-export default MainLayout;
+export default function MainLayout() {
+  const { pathname } = useLocation();
+  const [theme, setTheme] = useState(savedTheme);
+
+  useEffect(() => {
+    document.title = (pages.find(([path]) => path === pathname)?.[1] ?? 'Research') + ' | Ulysse Pavloff';
+  }, [pathname]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      if (theme === 'system') window.localStorage.removeItem(themeKey);
+      else window.localStorage.setItem(themeKey, theme);
+    } catch {
+      // The visible theme still works when browser storage is blocked.
+    }
+    return () => { delete document.documentElement.dataset.theme; };
+  }, [theme]);
+
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <header>
+        <div className="wrap site-header">
+          <nav aria-label="Main navigation">
+            <ul>{pages.map(([path, label]) => <li key={path}><NavLink to={path} end>{label}</NavLink></li>)}</ul>
+          </nav>
+        </div>
+      </header>
+      <div className="wrap layout">
+        <aside className="profile" aria-labelledby="profile-name">
+          <h1 id="profile-name">Ulysse Pavloff</h1>
+          <p className="role">Postdoctoral researcher<br /><a href="https://crypto.unibe.ch/up/">University of Bern</a></p>
+          <p className="summary">I study how incentives shape the security of distributed protocols, with a focus on blockchain consensus and rollup fee design.</p>
+          <ul className="profile-links">
+            <li><a href="mailto:ulysse.pavloff@unibe.ch">Email</a></li>
+            <li><a href="https://scholar.google.com/citations?user=f1mEJ54AAAAJ">Google Scholar</a></li>
+            <li><a href="https://github.com/upavloff">GitHub</a></li>
+          </ul>
+        </aside>
+        <main id="main" tabIndex={-1}><Outlet /></main>
+      </div>
+      <footer className="wrap site-footer">
+        <span>Ulysse Pavloff · Bern, Switzerland</span>
+        <label>Appearance <select value={theme} onChange={(event) => setTheme(event.target.value)}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      </footer>
+    </>
+  );
+}

@@ -1,36 +1,15 @@
-
 import React from 'react';
 
-import './CV.css';
-import picProfile from './assets/picProfile.jpeg';
-
-function CV() {
-    return (
-        <div className="cv">
-            <h2>About me</h2>
-            <div className="cv-content">
-
-                <div className="cv-text">
-                    <p>
-                        I am Ulysse Pavloff, a PhD in Computer Science specializing in Blockchain and Game Theory.
-                        With teaching experience at École Polytechnique, HEC, and ENSIIE, I am passionate about research, technology, and currently exploring the intricacies of ZK-SNARKs.
-
-                    </p>
-                    <p>
-                        My PhD focuses on Ethereum's Proof-of-Stake protocol, studying its robustness through the lenses of distributed systems and game theory. I analyze the influence of incentive structures on safety and liveness, identifying potential vulnerabilities and strategic behaviors of validators.
-                    </p>
-                    {/* Link to CV */}
-                    <a href="/Pavloff_CV.pdf" target="_blank" rel="noopener noreferrer" className="cv-link">
-                        View my full CV [PDF]
-                    </a>      (updated April 2026).
-                </div>
-                {/* Profile image */}
-                <div className="cv-image">
-                    <img src={picProfile} alt="Ulysse Pavloff" />
-                </div>
-            </div>
-        </div>
-    );
+export default function CV() {
+  return (
+    <section aria-labelledby="cv-heading">
+      <h2 id="cv-heading">CV</h2>
+      <ul className="entries">
+        <li className="entry"><div><h3>Curriculum vitae</h3><p className="meta">Ulysse Pavloff</p></div>
+          <a className="action" href="/Pavloff_CV.pdf" aria-label="Curriculum vitae PDF">PDF <span aria-hidden="true">↗</span></a>
+        </li>
+      </ul>
+      <p className="cv-bio">Before joining the University of Bern, I completed a PhD at Université Paris-Saclay on the robustness of Ethereum’s proof-of-stake consensus, using game theory and distributed systems.</p>
+    </section>
+  );
 }
-
-export default CV;
