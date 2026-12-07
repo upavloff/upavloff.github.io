@@ -13,6 +13,7 @@ test('shows identity, Latest, and every publication by default', () => {
   render(<App />);
   expect(screen.getByRole('heading', { name: /ulysse pavloff/i })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Google Scholar' })).toHaveAttribute('href', 'https://scholar.google.com/citations?user=f1mEJ54AAAAJ');
+  expect(screen.getByRole('link', { name: 'DBLP' })).toHaveAttribute('href', 'https://dblp.org/pid/331/3775.html');
   expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/ulysse-pavloff');
   expect(within(screen.getByRole('region', { name: 'Latest' })).getAllByRole('listitem')).toHaveLength(news.length);
   const list = within(screen.getByRole('region', { name: 'Publications' }));

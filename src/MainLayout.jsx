@@ -73,6 +73,7 @@ export default function MainLayout() {
           <ul className="profile-links">
             <li><a href="mailto:ulysse.pavloff@unibe.ch">Email</a></li>
             <li><a href="https://scholar.google.com/citations?user=f1mEJ54AAAAJ">Google Scholar</a></li>
+            <li><a href="https://dblp.org/pid/331/3775.html">DBLP</a></li>
             <li><a href="https://github.com/upavloff">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/ulysse-pavloff">LinkedIn</a></li>
           </ul>

@@ -128,7 +128,6 @@ h2 { font-size: 1.75rem; font-weight: 600; letter-spacing: -.025em; line-height:
 .meta, .venue { font-size: .875rem; color: var(--secondary); margin-top: 4px; letter-spacing: -.01em; }
 .venue { font-size: .8125rem; color: var(--faint); margin-top: 2px; }
 .action { font-size: .875rem; white-space: nowrap; }
-.index-link { margin-top: 16px; font-size: .9375rem; }
 abbr[title] { text-decoration: none; cursor: help; }
 .cv-bio { color: var(--secondary); max-width: 62ch; font-size: 1.0625rem; line-height: 1.5; }
 .cv-pdf { margin-top: 16px; font-size: 1.0625rem; }

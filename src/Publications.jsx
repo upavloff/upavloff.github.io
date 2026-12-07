@@ -46,7 +46,6 @@ export default function Publications() {
             <a className="action" href={thesis.file} aria-label="PhD thesis PDF">PDF</a>
           </li>
         </ul>
-        <p className="index-link"><a className="chevron" href="https://dblp.org/pid/331/3775.html">Full list on DBLP</a></p>
       </section>
     </>
   );
