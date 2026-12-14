@@ -2,41 +2,55 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import App from './App';
-import { news, papers, posts, talks } from './content';
+import { papers, posts, talks, thesis } from './content';
 
 afterEach(() => {
   cleanup();
   window.history.replaceState(null, '', '/');
+  window.localStorage.clear();
+  delete document.documentElement.dataset.theme;
 });
 
-test('shows identity, Latest, and every publication by default', () => {
+test('Classic opens on Papers with the three citation groups and no Latest list', () => {
   render(<App />);
-  expect(screen.getByRole('heading', { name: /ulysse pavloff/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Ulysse Pavloff' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Google Scholar' })).toHaveAttribute('href', 'https://scholar.google.com/citations?user=f1mEJ54AAAAJ');
   expect(screen.getByRole('link', { name: 'DBLP' })).toHaveAttribute('href', 'https://dblp.org/pid/331/3775.html');
   expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/ulysse-pavloff');
-  expect(within(screen.getByRole('region', { name: 'Latest' })).getAllByRole('listitem')).toHaveLength(news.length);
-  const list = within(screen.getByRole('region', { name: 'Publications' }));
-  expect(list.getAllByRole('listitem')).toHaveLength(papers.length);
-  expect(within(screen.getByRole('list', { name: 'Preprints' })).getAllByRole('listitem')).toHaveLength(papers.filter((paper) => paper.venue === 'arXiv').length);
+  expect(screen.queryByRole('heading', { name: 'Latest' })).not.toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Papers' })).toHaveAttribute('aria-current', 'page');
+  const list = within(screen.getByRole('region', { name: 'Papers' }));
+  expect(list.getAllByRole('heading').map((heading) => heading.textContent)).toEqual(['Preprints', 'Peer-reviewed', 'Thesis']);
+  for (const paper of papers) {
+    const group = list.getByRole('list', { name: paper.venue === 'arXiv' ? 'Preprints' : 'Peer-reviewed' });
+    expect(within(group).getByRole('link', { name: paper.title, exact: true })).toHaveAttribute('href', paper.url);
+  }
+  expect(within(list.getByRole('list', { name: 'Thesis' })).getByRole('link', { name: thesis.title })).toHaveAttribute('href', thesis.url);
+  expect(list.getAllByRole('listitem')).toHaveLength(papers.length + 1);
+  expect(list.getAllByText('U. Pavloff', { selector: 'strong' })).toHaveLength(papers.length + 1);
   expect(screen.queryByRole('button', { name: 'Selected' })).not.toBeInTheDocument();
-  expect(list.getAllByText('U. Pavloff')[0].tagName).toBe('STRONG');
 });
 
-test('opens each tab below the tab row, with a short CV page', () => {
+test('Classic shows Writing and Talks on their own routes and only links to the CV PDF', () => {
   render(<App />);
-  const nav = within(screen.getByRole('navigation'));
-  fireEvent.click(nav.getByRole('link', { name: 'Posts' }));
-  expect(window.location.pathname).toBe('/posts');
-  expect(within(screen.getByRole('region', { name: 'Posts' })).getAllByRole('listitem')).toHaveLength(posts.length);
-  expect(screen.queryByRole('region', { name: 'Publications' })).not.toBeInTheDocument();
-  fireEvent.click(nav.getByRole('link', { name: 'CV' }));
-  expect(screen.getByRole('link', { name: 'Curriculum vitae PDF' })).toHaveAttribute('href', '/Pavloff_CV.pdf');
-  expect(screen.getByRole('list', { name: 'Path' })).toBeInTheDocument();
+  const nav = within(screen.getByRole('navigation', { name: 'Sections' }));
+  const main = within(screen.getByRole('main'));
+  expect(nav.getAllByRole('link').map((link) => link.textContent)).toEqual(['Papers', 'Writing', 'Talks']);
+  expect(screen.getByRole('link', { name: 'CV' })).toHaveAttribute('href', '/Pavloff_CV.pdf');
+
+  fireEvent.click(nav.getByRole('link', { name: 'Writing' }));
+  expect(window.location.pathname).toBe('/writing');
+  const writing = within(main.getByRole('region', { name: 'Writing' }));
+  expect(writing.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(posts.map((post) => post.url));
+  expect(writing.getByRole('link', { name: 'Optimal Dynamic Fees for L2s: A Vault Approach' })).toBeVisible();
+  expect(main.getAllByRole('region')).toHaveLength(1);
+
   fireEvent.click(nav.getByRole('link', { name: 'Talks' }));
   expect(window.location.pathname).toBe('/talk');
-  expect(screen.getByRole('link', { name: /PoS Consensus Protocol slides/ })).toHaveAttribute('href', '/talks/IC3_presentation.pdf');
-  expect(within(screen.getByRole('region', { name: 'Talks' })).getAllByRole('listitem')).toHaveLength(talks.length);
+  const talkList = within(main.getByRole('region', { name: 'Talks' }));
+  expect(talkList.getAllByRole('listitem').map((item) => item.firstElementChild.textContent)).toEqual(talks.map((talk) => talk.title));
+  expect(talkList.getByRole('link', { name: /PoS Consensus Protocol slides/ })).toHaveAttribute('href', '/talks/IC3_presentation.pdf');
+  expect(main.getAllByRole('region')).toHaveLength(1);
 });
 
 test('switches theme and forgets the choice once it matches the system', () => {
@@ -49,11 +63,22 @@ test('switches theme and forgets the choice once it matches the system', () => {
   expect(window.localStorage.getItem('theme')).toBeNull();
 });
 
-test('supports a direct link to Posts', () => {
-  window.history.replaceState(null, '', '/posts');
+test.each([
+  ['/posts', '/writing', 'Writing'],
+  ['/talks', '/talk', 'Talks'],
+])('redirects old %s bookmarks to %s', (oldPath, canonical, name) => {
+  window.history.replaceState(null, '', oldPath);
   render(<App />);
-  expect(screen.getByRole('heading', { name: 'Posts' })).toBeVisible();
-  expect(screen.getByRole('link', { name: 'Posts' })).toHaveAttribute('aria-current', 'page');
+  expect(window.location.pathname).toBe(canonical);
+  expect(screen.getByRole('region', { name })).toBeVisible();
+  expect(screen.getByRole('link', { name })).toHaveAttribute('aria-current', 'page');
+});
+
+test('opens the CV PDF from the old /cv address', () => {
+  window.history.replaceState(null, '', '/cv');
+  render(<App />);
+  expect(window.location.pathname).toBe('/Pavloff_CV.pdf');
+  expect(screen.queryByRole('list', { name: 'Path' })).not.toBeInTheDocument();
 });
 
 test('shows the orphaned-fork 404 inside the site layout', () => {
