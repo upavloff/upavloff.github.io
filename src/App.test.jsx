@@ -11,7 +11,7 @@ afterEach(() => {
   delete document.documentElement.dataset.theme;
 });
 
-test('Classic opens on Papers with the three citation groups and no Latest list', () => {
+test('Classic opens on Papers with Peer-reviewed first, then Preprints and Thesis, with no Latest list', () => {
   render(<App />);
   expect(screen.getByRole('heading', { name: 'Ulysse Pavloff' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Google Scholar' })).toHaveAttribute('href', 'https://scholar.google.com/citations?user=f1mEJ54AAAAJ');
@@ -20,7 +20,7 @@ test('Classic opens on Papers with the three citation groups and no Latest list'
   expect(screen.queryByRole('heading', { name: 'Latest' })).not.toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Papers' })).toHaveAttribute('aria-current', 'page');
   const list = within(screen.getByRole('region', { name: 'Papers' }));
-  expect(list.getAllByRole('heading').map((heading) => heading.textContent)).toEqual(['Preprints', 'Peer-reviewed', 'Thesis']);
+  expect(list.getAllByRole('heading').map((heading) => heading.textContent)).toEqual(['Peer-reviewed', 'Preprints', 'Thesis']);
   for (const paper of papers) {
     const group = list.getByRole('list', { name: paper.venue === 'arXiv' ? 'Preprints' : 'Peer-reviewed' });
     expect(within(group).getByRole('link', { name: paper.title, exact: true })).toHaveAttribute('href', paper.url);

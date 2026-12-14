@@ -35,10 +35,10 @@ function Citation({ paper, number }) {
   );
 }
 
-const peerReviewed = papers.filter((paper) => paper.venue !== 'arXiv');
+const preprints = papers.filter((paper) => paper.venue === 'arXiv');
 const groups = [
-  { id: 'preprints', label: 'Preprints', items: papers.filter((paper) => paper.venue === 'arXiv'), start: papers.length + 1 },
-  { id: 'peer-reviewed', label: 'Peer-reviewed', items: peerReviewed, start: peerReviewed.length + 1 },
+  { id: 'peer-reviewed', label: 'Peer-reviewed', items: papers.filter((paper) => paper.venue !== 'arXiv'), start: papers.length + 1 },
+  { id: 'preprints', label: 'Preprints', items: preprints, start: preprints.length + 1 },
   { id: 'thesis', label: 'Thesis', items: [thesis], start: 1 },
 ];
 
